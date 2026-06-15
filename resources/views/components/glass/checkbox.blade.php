@@ -2,11 +2,16 @@
     'label' => '',
     'checked' => false,
     'color' => 'cyan',
+    'name' => null,
+    'value' => '1',
 ])
 
 <label {{ $attributes->class(['flex items-center gap-3 cursor-pointer group']) }}
        x-data="{ checked: {{ $checked ? 'true' : 'false' }} }"
 >
+    @if($name)
+        <input type="hidden" name="{{ $name }}" :value="checked ? '{{ e($value) }}' : ''" />
+    @endif
     <button
         type="button"
         role="checkbox"

@@ -3,11 +3,41 @@
     'placeholder' => 'Select an option',
     'label' => null,
     'groups' => null,
+    'name' => null,
+    'value' => null,
 ])
 
-<div {{ $attributes }} x-data="{ open: false, selected: null, selectedLabel: '' }" @click.outside="open = false">
+@php
+    $initialLabel = '';
+    $initialValue = $value ?? ($name ? old($name) : null);
+    if ($initialValue !== null) {
+        if ($groups) {
+            foreach ($groups as $group) {
+                foreach ($group['options'] as $option) {
+                    if (($option['value'] ?? $option) == $initialValue) {
+                        $initialLabel = $option['label'] ?? $option;
+                        break 2;
+                    }
+                }
+            }
+        } else {
+            foreach ($options as $option) {
+                if (($option['value'] ?? $option) == $initialValue) {
+                    $initialLabel = $option['label'] ?? $option;
+                    break;
+                }
+            }
+        }
+    }
+@endphp
+
+<div {{ $attributes }} x-data="{ open: false, selected: {{ $initialValue !== null ? "'" . e($initialValue) . "'" : 'null' }}, selectedLabel: '{{ e($initialLabel) }}' }" @click.outside="open = false">
     @if($label)
         <label class="block text-sm font-medium mb-2" style="color: var(--glass-text-muted);">{{ $label }}</label>
+    @endif
+
+    @if($name)
+        <input type="hidden" name="{{ $name }}" :value="selected" />
     @endif
 
     <button

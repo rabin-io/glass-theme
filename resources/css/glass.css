@@ -44,6 +44,30 @@
     --glass-rose-bg: rgba(244, 63, 94, 0.12);
     --glass-rose-text: rgba(244, 63, 94, 0.9);
     --glass-rose-glow: rgba(244, 63, 94, 0.25);
+
+    /* Focus ring */
+    --glass-focus-border: rgba(6, 182, 212, 0.4);
+    --glass-focus-ring: rgba(6, 182, 212, 0.1);
+
+    /* Scrollbar */
+    --glass-scrollbar-thumb: rgba(255, 255, 255, 0.15);
+    --glass-scrollbar-thumb-hover: rgba(255, 255, 255, 0.25);
+
+    /* Backdrop overlay */
+    --glass-backdrop: rgba(0, 0, 0, 0.5);
+
+    /* Gradient mesh */
+    --glass-mesh-cyan: rgba(6, 182, 212, 0.15);
+    --glass-mesh-purple: rgba(168, 85, 247, 0.12);
+    --glass-mesh-blue: rgba(59, 130, 246, 0.1);
+    --glass-mesh-emerald: rgba(16, 185, 129, 0.08);
+    --glass-mesh-rose: rgba(244, 63, 94, 0.06);
+
+    /* Controls */
+    --glass-thumb-bg: rgba(255, 255, 255, 0.7);
+    --glass-thumb-shadow: rgba(0, 0, 0, 0.3);
+    --glass-thumb-border: rgba(255, 255, 255, 0.3);
+    --glass-bar-shine: rgba(255, 255, 255, 0.2);
 }
 
 /* Light mode overrides */
@@ -87,6 +111,25 @@
     --glass-rose-bg: rgba(244, 63, 94, 0.08);
     --glass-rose-text: rgba(244, 63, 94, 0.85);
     --glass-rose-glow: rgba(244, 63, 94, 0.15);
+
+    --glass-focus-border: rgba(6, 182, 212, 0.5);
+    --glass-focus-ring: rgba(6, 182, 212, 0.12);
+
+    --glass-scrollbar-thumb: rgba(0, 0, 0, 0.15);
+    --glass-scrollbar-thumb-hover: rgba(0, 0, 0, 0.25);
+
+    --glass-backdrop: rgba(0, 0, 0, 0.3);
+
+    --glass-mesh-cyan: rgba(6, 182, 212, 0.08);
+    --glass-mesh-purple: rgba(168, 85, 247, 0.06);
+    --glass-mesh-blue: rgba(59, 130, 246, 0.06);
+    --glass-mesh-emerald: rgba(16, 185, 129, 0.05);
+    --glass-mesh-rose: rgba(244, 63, 94, 0.04);
+
+    --glass-thumb-bg: rgba(0, 0, 0, 0.6);
+    --glass-thumb-shadow: rgba(0, 0, 0, 0.15);
+    --glass-thumb-border: rgba(0, 0, 0, 0.2);
+    --glass-bar-shine: rgba(255, 255, 255, 0.4);
 }
 
 /* ── Glass surfaces ──────────────────────────────────────────────── */
@@ -114,7 +157,7 @@
     backdrop-filter: blur(16px) saturate(1.2);
     -webkit-backdrop-filter: blur(16px) saturate(1.2);
     border: 1px solid var(--glass-border-subtle);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 4px 16px var(--glass-shadow);
 }
 
 /* ── Glass effects ───────────────────────────────────────────────── */
@@ -152,37 +195,37 @@
 
 .glass-gradient-mesh {
     background:
-        radial-gradient(ellipse at 20% 20%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
-        radial-gradient(ellipse at 50% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-        radial-gradient(ellipse at 10% 70%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
-        radial-gradient(ellipse at 90% 70%, rgba(244, 63, 94, 0.06) 0%, transparent 40%);
+        radial-gradient(ellipse at 20% 20%, var(--glass-mesh-cyan) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, var(--glass-mesh-purple) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, var(--glass-mesh-blue) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 70%, var(--glass-mesh-emerald) 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 70%, var(--glass-mesh-rose) 0%, transparent 40%);
 }
 
 /* ── Glass utility classes ───────────────────────────────────────── */
 
 .glass-badge {
     backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--glass-border-subtle);
 }
 
 .glass-table-row {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid var(--glass-border-subtle);
     transition: background 0.2s ease;
 }
 .glass-table-row:hover {
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--glass-bg-subtle);
 }
 
 .glass-input {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: var(--glass-bg-subtle);
+    border: 1px solid var(--glass-border-subtle);
     backdrop-filter: blur(8px);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 .glass-input:focus {
-    border-color: rgba(6, 182, 212, 0.4);
-    box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+    border-color: var(--glass-focus-border);
+    box-shadow: 0 0 0 3px var(--glass-focus-ring);
     outline: none;
 }
 
@@ -195,12 +238,12 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2), transparent);
+    background: linear-gradient(to bottom, var(--glass-bar-shine), transparent);
     pointer-events: none;
 }
 
 .glass-progress {
-    background: rgba(255, 255, 255, 0.06);
+    background: var(--glass-bg-subtle);
     border-radius: 9999px;
     overflow: hidden;
 }
@@ -235,8 +278,8 @@
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.7);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    background: var(--glass-thumb-bg);
+    box-shadow: 0 2px 8px var(--glass-thumb-shadow);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     position: absolute;
     top: 2px;
@@ -255,9 +298,9 @@
     height: 20px;
     border-radius: 50%;
     background: var(--glass-bg-strong);
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid var(--glass-thumb-border);
     backdrop-filter: blur(8px);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 2px 8px var(--glass-thumb-shadow);
     cursor: grab;
     transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -278,7 +321,7 @@
 }
 
 .glass-backdrop {
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--glass-backdrop);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
 }
@@ -291,14 +334,14 @@
     background: transparent;
 }
 .glass-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--glass-scrollbar-thumb);
     border-radius: 9999px;
 }
 .glass-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--glass-scrollbar-thumb-hover);
 }
 .glass-scrollbar {
-    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    scrollbar-color: var(--glass-scrollbar-thumb) transparent;
     scrollbar-width: thin;
 }
 
