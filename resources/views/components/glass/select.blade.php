@@ -67,7 +67,7 @@
                 @foreach($group['options'] as $option)
                     <button
                         type="button"
-                        class="w-full px-4 py-2 text-sm text-left hover:bg-white/[0.06] transition-colors"
+                        class="w-full px-4 py-2 text-sm text-left glass-hover transition-colors"
                         style="color: var(--glass-text);"
                         @click="selected = '{{ $option['value'] }}'; selectedLabel = '{{ $option['label'] }}'; open = false"
                     >{{ $option['label'] }}</button>
@@ -77,7 +77,7 @@
             @foreach($options as $option)
                 <button
                     type="button"
-                    class="w-full px-4 py-2 text-sm text-left hover:bg-white/[0.06] transition-colors"
+                    class="w-full px-4 py-2 text-sm text-left glass-hover transition-colors"
                     style="color: var(--glass-text);"
                     @click="selected = '{{ $option['value'] ?? $option }}'; selectedLabel = '{{ $option['label'] ?? $option }}'; open = false"
                 >{{ $option['label'] ?? $option }}</button>

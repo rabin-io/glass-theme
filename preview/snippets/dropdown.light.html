@@ -1,0 +1,67 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="dropdown" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="relative inline-block"
+    x-data="{ open: false }"
+    @click.outside="open = false"
+    @keydown.escape.window="open = false"
+>
+    <div @click="open = !open">
+        <button
+    type="button"
+            class="glass-button inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all glass-surface glass-highlight px-4 py-2 text-sm"
+    style="color: var(--glass-text);"
+>
+        Account Menu ▾
+</button>
+    </div>
+
+    <div
+        x-show="open"
+        x-cloak
+        role="menu"
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="absolute top-full mt-2 left-0 z-50 min-w-48 glass-surface-strong glass-highlight rounded-2xl p-1.5"
+    >
+                                    <button
+                    type="button"
+                    role="menuitem"
+                    @click="open = false; $dispatch('glass-dropdown-select', { value: 'Edit Profile' })"
+                    class="flex items-center justify-between gap-3 w-full px-3 py-2 text-sm text-left rounded-xl glass-hover transition-colors"
+                    style="color: var(--glass-text);"
+                >
+                    <span>Edit Profile</span>
+                                            <kbd class="text-[11px] font-mono" style="color: var(--glass-text-faint);">⌘E</kbd>
+                                    </button>
+                                                <button
+                    type="button"
+                    role="menuitem"
+                    @click="open = false; $dispatch('glass-dropdown-select', { value: 'Preferences' })"
+                    class="flex items-center justify-between gap-3 w-full px-3 py-2 text-sm text-left rounded-xl glass-hover transition-colors"
+                    style="color: var(--glass-text);"
+                >
+                    <span>Preferences</span>
+                                            <kbd class="text-[11px] font-mono" style="color: var(--glass-text-faint);">⌘,</kbd>
+                                    </button>
+                                                <div class="glass-separator h-px my-1"></div>
+                                                <button
+                    type="button"
+                    role="menuitem"
+                    @click="open = false; $dispatch('glass-dropdown-select', { value: 'Sign Out' })"
+                    class="flex items-center justify-between gap-3 w-full px-3 py-2 text-sm text-left rounded-xl glass-hover transition-colors"
+                    style="color: var(--glass-rose-text);"
+                >
+                    <span>Sign Out</span>
+                                    </button>
+                    
+        
+    </div>
+</div>
+    </div>
+</section>

@@ -53,7 +53,7 @@
                 @if($title)
                     <div class="p-6 flex items-center justify-between">
                         <h3 class="text-lg font-semibold" style="color: var(--glass-text);">{{ $title }}</h3>
-                        <button @click="open = false" class="p-1 rounded-lg hover:bg-white/[0.06] transition-colors" style="color: var(--glass-text-muted);">
+                        <button type="button" aria-label="Close panel" @click="open = false" class="p-1 rounded-lg glass-hover transition-colors" style="color: var(--glass-text-muted);">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                         </button>
                     </div>

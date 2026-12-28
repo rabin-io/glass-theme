@@ -1,0 +1,30 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="widget-clock" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="glass-surface rounded-2xl glass-highlight p-5 w-full max-w-xs" x-data="{
+        time: '',
+        date: '',
+        tz: &#039;UTC&#039;,
+        tick() {
+            const now = new Date();
+            const opts = this.tz ? { timeZone: this.tz } : {};
+            const timeOpts = { ...opts, hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const dateOpts = { ...opts, weekday: 'long', month: 'long', day: 'numeric' };
+            this.time = now.toLocaleTimeString([], timeOpts);
+            this.date = now.toLocaleDateString([], dateOpts);
+        },
+        init() {
+            this.tick();
+            setInterval(() => this.tick(), 1000);
+        }
+    }"
+    >
+    <div class="text-center">
+        <p class="text-3xl font-light tracking-wider tabular-nums" style="color: var(--glass-text); text-shadow: 0 0 20px var(--glass-cyan-glow);" x-text="time"></p>
+        <p class="text-sm mt-2" style="color: var(--glass-text-muted);" x-text="date"></p>
+                    <p class="text-xs mt-1" style="color: var(--glass-text-faint);">UTC</p>
+            </div>
+</div>
+    </div>
+</section>

@@ -1,0 +1,25 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="tooltip" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="relative inline-flex"
+     x-data="{ show: false }"
+     x-on:mouseenter="show = true"
+     x-on:mouseleave="show = false"
+>
+    <button
+    type="button"
+            class="glass-button inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all glass-surface glass-highlight px-3 py-1.5 text-xs"
+    style="color: var(--glass-text);"
+>
+        Hover for Tooltip
+</button>
+
+    <div
+        x-show="show"
+        x-transition.opacity.duration.150ms
+        style="color: var(--glass-text);"
+        class="absolute z-50 bottom-full mb-2 left-1/2 -translate-x-1/2 glass-surface-strong rounded-lg px-3 py-1.5 text-xs whitespace-nowrap pointer-events-none"
+    >Press ⌘K to open command palette</div>
+</div>
+    </div>
+</section>

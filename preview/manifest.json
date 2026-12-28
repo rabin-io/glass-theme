@@ -1,0 +1,502 @@
+{
+    "generated_at": "2026-12-28T07:23:41+00:00",
+    "count": 54,
+    "categories": [
+        "Surfaces & Layout",
+        "Buttons & Actions",
+        "Forms & Inputs",
+        "Navigation",
+        "Overlays & Modals",
+        "Feedback & Status",
+        "Data Display",
+        "Widgets"
+    ],
+    "components": [
+        {
+            "slug": "card",
+            "tag": "<x-glass.card>",
+            "title": "Card",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/card.dark.html",
+            "light_snippet": "snippets/card.light.html",
+            "blade_snippet": "snippets/card.blade.php"
+        },
+        {
+            "slug": "morph-card",
+            "tag": "<x-glass.morph-card>",
+            "title": "Morph Card",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/morph-card.dark.html",
+            "light_snippet": "snippets/morph-card.light.html",
+            "blade_snippet": "snippets/morph-card.blade.php"
+        },
+        {
+            "slug": "accordion",
+            "tag": "<x-glass.accordion>",
+            "title": "Accordion",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/accordion.dark.html",
+            "light_snippet": "snippets/accordion.light.html",
+            "blade_snippet": "snippets/accordion.blade.php"
+        },
+        {
+            "slug": "carousel",
+            "tag": "<x-glass.carousel>",
+            "title": "Carousel",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/carousel.dark.html",
+            "light_snippet": "snippets/carousel.light.html",
+            "blade_snippet": "snippets/carousel.blade.php"
+        },
+        {
+            "slug": "scroll-area",
+            "tag": "<x-glass.scroll-area>",
+            "title": "Scroll Area",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/scroll-area.dark.html",
+            "light_snippet": "snippets/scroll-area.light.html",
+            "blade_snippet": "snippets/scroll-area.blade.php"
+        },
+        {
+            "slug": "separator",
+            "tag": "<x-glass.separator>",
+            "title": "Separator",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/separator.dark.html",
+            "light_snippet": "snippets/separator.light.html",
+            "blade_snippet": "snippets/separator.blade.php"
+        },
+        {
+            "slug": "empty-state",
+            "tag": "<x-glass.empty-state>",
+            "title": "Empty State",
+            "category": "Surfaces & Layout",
+            "dark_snippet": "snippets/empty-state.dark.html",
+            "light_snippet": "snippets/empty-state.light.html",
+            "blade_snippet": "snippets/empty-state.blade.php"
+        },
+        {
+            "slug": "button",
+            "tag": "<x-glass.button>",
+            "title": "Button",
+            "category": "Buttons & Actions",
+            "dark_snippet": "snippets/button.dark.html",
+            "light_snippet": "snippets/button.light.html",
+            "blade_snippet": "snippets/button.blade.php"
+        },
+        {
+            "slug": "segmented-control",
+            "tag": "<x-glass.segmented-control>",
+            "title": "Segmented Control",
+            "category": "Buttons & Actions",
+            "dark_snippet": "snippets/segmented-control.dark.html",
+            "light_snippet": "snippets/segmented-control.light.html",
+            "blade_snippet": "snippets/segmented-control.blade.php"
+        },
+        {
+            "slug": "chip",
+            "tag": "<x-glass.chip>",
+            "title": "Chip",
+            "category": "Buttons & Actions",
+            "dark_snippet": "snippets/chip.dark.html",
+            "light_snippet": "snippets/chip.light.html",
+            "blade_snippet": "snippets/chip.blade.php"
+        },
+        {
+            "slug": "dropdown",
+            "tag": "<x-glass.dropdown>",
+            "title": "Dropdown",
+            "category": "Buttons & Actions",
+            "dark_snippet": "snippets/dropdown.dark.html",
+            "light_snippet": "snippets/dropdown.light.html",
+            "blade_snippet": "snippets/dropdown.blade.php"
+        },
+        {
+            "slug": "quick-action",
+            "tag": "<x-glass.quick-action>",
+            "title": "Quick Action",
+            "category": "Buttons & Actions",
+            "dark_snippet": "snippets/quick-action.dark.html",
+            "light_snippet": "snippets/quick-action.light.html",
+            "blade_snippet": "snippets/quick-action.blade.php"
+        },
+        {
+            "slug": "ripple",
+            "tag": "<x-glass.ripple>",
+            "title": "Ripple",
+            "category": "Buttons & Actions",
+            "dark_snippet": "snippets/ripple.dark.html",
+            "light_snippet": "snippets/ripple.light.html",
+            "blade_snippet": "snippets/ripple.blade.php"
+        },
+        {
+            "slug": "input",
+            "tag": "<x-glass.input>",
+            "title": "Input",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/input.dark.html",
+            "light_snippet": "snippets/input.light.html",
+            "blade_snippet": "snippets/input.blade.php"
+        },
+        {
+            "slug": "textarea",
+            "tag": "<x-glass.textarea>",
+            "title": "Textarea",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/textarea.dark.html",
+            "light_snippet": "snippets/textarea.light.html",
+            "blade_snippet": "snippets/textarea.blade.php"
+        },
+        {
+            "slug": "select",
+            "tag": "<x-glass.select>",
+            "title": "Select",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/select.dark.html",
+            "light_snippet": "snippets/select.light.html",
+            "blade_snippet": "snippets/select.blade.php"
+        },
+        {
+            "slug": "checkbox",
+            "tag": "<x-glass.checkbox>",
+            "title": "Checkbox",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/checkbox.dark.html",
+            "light_snippet": "snippets/checkbox.light.html",
+            "blade_snippet": "snippets/checkbox.blade.php"
+        },
+        {
+            "slug": "radio",
+            "tag": "<x-glass.radio>",
+            "title": "Radio",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/radio.dark.html",
+            "light_snippet": "snippets/radio.light.html",
+            "blade_snippet": "snippets/radio.blade.php"
+        },
+        {
+            "slug": "switch",
+            "tag": "<x-glass.switch>",
+            "title": "Switch",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/switch.dark.html",
+            "light_snippet": "snippets/switch.light.html",
+            "blade_snippet": "snippets/switch.blade.php"
+        },
+        {
+            "slug": "slider",
+            "tag": "<x-glass.slider>",
+            "title": "Slider",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/slider.dark.html",
+            "light_snippet": "snippets/slider.light.html",
+            "blade_snippet": "snippets/slider.blade.php"
+        },
+        {
+            "slug": "rating",
+            "tag": "<x-glass.rating>",
+            "title": "Rating",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/rating.dark.html",
+            "light_snippet": "snippets/rating.light.html",
+            "blade_snippet": "snippets/rating.blade.php"
+        },
+        {
+            "slug": "color-picker",
+            "tag": "<x-glass.color-picker>",
+            "title": "Color Picker",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/color-picker.dark.html",
+            "light_snippet": "snippets/color-picker.light.html",
+            "blade_snippet": "snippets/color-picker.blade.php"
+        },
+        {
+            "slug": "file-upload",
+            "tag": "<x-glass.file-upload>",
+            "title": "File Upload",
+            "category": "Forms & Inputs",
+            "dark_snippet": "snippets/file-upload.dark.html",
+            "light_snippet": "snippets/file-upload.light.html",
+            "blade_snippet": "snippets/file-upload.blade.php"
+        },
+        {
+            "slug": "navbar",
+            "tag": "<x-glass.navbar>",
+            "title": "Navbar",
+            "category": "Navigation",
+            "dark_snippet": "snippets/navbar.dark.html",
+            "light_snippet": "snippets/navbar.light.html",
+            "blade_snippet": "snippets/navbar.blade.php"
+        },
+        {
+            "slug": "breadcrumb",
+            "tag": "<x-glass.breadcrumb>",
+            "title": "Breadcrumb",
+            "category": "Navigation",
+            "dark_snippet": "snippets/breadcrumb.dark.html",
+            "light_snippet": "snippets/breadcrumb.light.html",
+            "blade_snippet": "snippets/breadcrumb.blade.php"
+        },
+        {
+            "slug": "tabs",
+            "tag": "<x-glass.tabs>",
+            "title": "Tabs",
+            "category": "Navigation",
+            "dark_snippet": "snippets/tabs.dark.html",
+            "light_snippet": "snippets/tabs.light.html",
+            "blade_snippet": "snippets/tabs.blade.php"
+        },
+        {
+            "slug": "pagination",
+            "tag": "<x-glass.pagination>",
+            "title": "Pagination",
+            "category": "Navigation",
+            "dark_snippet": "snippets/pagination.dark.html",
+            "light_snippet": "snippets/pagination.light.html",
+            "blade_snippet": "snippets/pagination.blade.php"
+        },
+        {
+            "slug": "stepper",
+            "tag": "<x-glass.stepper>",
+            "title": "Stepper",
+            "category": "Navigation",
+            "dark_snippet": "snippets/stepper.dark.html",
+            "light_snippet": "snippets/stepper.light.html",
+            "blade_snippet": "snippets/stepper.blade.php"
+        },
+        {
+            "slug": "dock",
+            "tag": "<x-glass.dock>",
+            "title": "Dock",
+            "category": "Navigation",
+            "dark_snippet": "snippets/dock.dark.html",
+            "light_snippet": "snippets/dock.light.html",
+            "blade_snippet": "snippets/dock.blade.php"
+        },
+        {
+            "slug": "dialog",
+            "tag": "<x-glass.dialog>",
+            "title": "Dialog",
+            "category": "Overlays & Modals",
+            "dark_snippet": "snippets/dialog.dark.html",
+            "light_snippet": "snippets/dialog.light.html",
+            "blade_snippet": "snippets/dialog.blade.php"
+        },
+        {
+            "slug": "alert-dialog",
+            "tag": "<x-glass.alert-dialog>",
+            "title": "Alert Dialog",
+            "category": "Overlays & Modals",
+            "dark_snippet": "snippets/alert-dialog.dark.html",
+            "light_snippet": "snippets/alert-dialog.light.html",
+            "blade_snippet": "snippets/alert-dialog.blade.php"
+        },
+        {
+            "slug": "sheet",
+            "tag": "<x-glass.sheet>",
+            "title": "Sheet",
+            "category": "Overlays & Modals",
+            "dark_snippet": "snippets/sheet.dark.html",
+            "light_snippet": "snippets/sheet.light.html",
+            "blade_snippet": "snippets/sheet.blade.php"
+        },
+        {
+            "slug": "popover",
+            "tag": "<x-glass.popover>",
+            "title": "Popover",
+            "category": "Overlays & Modals",
+            "dark_snippet": "snippets/popover.dark.html",
+            "light_snippet": "snippets/popover.light.html",
+            "blade_snippet": "snippets/popover.blade.php"
+        },
+        {
+            "slug": "tooltip",
+            "tag": "<x-glass.tooltip>",
+            "title": "Tooltip",
+            "category": "Overlays & Modals",
+            "dark_snippet": "snippets/tooltip.dark.html",
+            "light_snippet": "snippets/tooltip.light.html",
+            "blade_snippet": "snippets/tooltip.blade.php"
+        },
+        {
+            "slug": "command",
+            "tag": "<x-glass.command>",
+            "title": "Command Palette",
+            "category": "Overlays & Modals",
+            "dark_snippet": "snippets/command.dark.html",
+            "light_snippet": "snippets/command.light.html",
+            "blade_snippet": "snippets/command.blade.php"
+        },
+        {
+            "slug": "alert",
+            "tag": "<x-glass.alert>",
+            "title": "Alert",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/alert.dark.html",
+            "light_snippet": "snippets/alert.light.html",
+            "blade_snippet": "snippets/alert.blade.php"
+        },
+        {
+            "slug": "notification",
+            "tag": "<x-glass.notification>",
+            "title": "Notification",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/notification.dark.html",
+            "light_snippet": "snippets/notification.light.html",
+            "blade_snippet": "snippets/notification.blade.php"
+        },
+        {
+            "slug": "badge",
+            "tag": "<x-glass.badge>",
+            "title": "Badge",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/badge.dark.html",
+            "light_snippet": "snippets/badge.light.html",
+            "blade_snippet": "snippets/badge.blade.php"
+        },
+        {
+            "slug": "status-badge",
+            "tag": "<x-glass.status-badge>",
+            "title": "Status Badge",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/status-badge.dark.html",
+            "light_snippet": "snippets/status-badge.light.html",
+            "blade_snippet": "snippets/status-badge.blade.php"
+        },
+        {
+            "slug": "trend-badge",
+            "tag": "<x-glass.trend-badge>",
+            "title": "Trend Badge",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/trend-badge.dark.html",
+            "light_snippet": "snippets/trend-badge.light.html",
+            "blade_snippet": "snippets/trend-badge.blade.php"
+        },
+        {
+            "slug": "progress",
+            "tag": "<x-glass.progress>",
+            "title": "Progress",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/progress.dark.html",
+            "light_snippet": "snippets/progress.light.html",
+            "blade_snippet": "snippets/progress.blade.php"
+        },
+        {
+            "slug": "skeleton",
+            "tag": "<x-glass.skeleton>",
+            "title": "Skeleton",
+            "category": "Feedback & Status",
+            "dark_snippet": "snippets/skeleton.dark.html",
+            "light_snippet": "snippets/skeleton.light.html",
+            "blade_snippet": "snippets/skeleton.blade.php"
+        },
+        {
+            "slug": "stat-card",
+            "tag": "<x-glass.stat-card>",
+            "title": "Stat Card",
+            "category": "Data Display",
+            "dark_snippet": "snippets/stat-card.dark.html",
+            "light_snippet": "snippets/stat-card.light.html",
+            "blade_snippet": "snippets/stat-card.blade.php"
+        },
+        {
+            "slug": "table",
+            "tag": "<x-glass.table>",
+            "title": "Table",
+            "category": "Data Display",
+            "dark_snippet": "snippets/table.dark.html",
+            "light_snippet": "snippets/table.light.html",
+            "blade_snippet": "snippets/table.blade.php"
+        },
+        {
+            "slug": "bar-chart",
+            "tag": "<x-glass.bar-chart>",
+            "title": "Bar Chart",
+            "category": "Data Display",
+            "dark_snippet": "snippets/bar-chart.dark.html",
+            "light_snippet": "snippets/bar-chart.light.html",
+            "blade_snippet": "snippets/bar-chart.blade.php"
+        },
+        {
+            "slug": "gauge",
+            "tag": "<x-glass.gauge>",
+            "title": "Gauge",
+            "category": "Data Display",
+            "dark_snippet": "snippets/gauge.dark.html",
+            "light_snippet": "snippets/gauge.light.html",
+            "blade_snippet": "snippets/gauge.blade.php"
+        },
+        {
+            "slug": "sparkline",
+            "tag": "<x-glass.sparkline>",
+            "title": "Sparkline",
+            "category": "Data Display",
+            "dark_snippet": "snippets/sparkline.dark.html",
+            "light_snippet": "snippets/sparkline.light.html",
+            "blade_snippet": "snippets/sparkline.blade.php"
+        },
+        {
+            "slug": "timeline",
+            "tag": "<x-glass.timeline>",
+            "title": "Timeline",
+            "category": "Data Display",
+            "dark_snippet": "snippets/timeline.dark.html",
+            "light_snippet": "snippets/timeline.light.html",
+            "blade_snippet": "snippets/timeline.blade.php"
+        },
+        {
+            "slug": "activity-item",
+            "tag": "<x-glass.activity-item>",
+            "title": "Activity Item",
+            "category": "Data Display",
+            "dark_snippet": "snippets/activity-item.dark.html",
+            "light_snippet": "snippets/activity-item.light.html",
+            "blade_snippet": "snippets/activity-item.blade.php"
+        },
+        {
+            "slug": "avatar",
+            "tag": "<x-glass.avatar>",
+            "title": "Avatar",
+            "category": "Data Display",
+            "dark_snippet": "snippets/avatar.dark.html",
+            "light_snippet": "snippets/avatar.light.html",
+            "blade_snippet": "snippets/avatar.blade.php"
+        },
+        {
+            "slug": "widget-weather",
+            "tag": "<x-glass.widget-weather>",
+            "title": "Weather Widget",
+            "category": "Widgets",
+            "dark_snippet": "snippets/widget-weather.dark.html",
+            "light_snippet": "snippets/widget-weather.light.html",
+            "blade_snippet": "snippets/widget-weather.blade.php"
+        },
+        {
+            "slug": "widget-clock",
+            "tag": "<x-glass.widget-clock>",
+            "title": "Clock Widget",
+            "category": "Widgets",
+            "dark_snippet": "snippets/widget-clock.dark.html",
+            "light_snippet": "snippets/widget-clock.light.html",
+            "blade_snippet": "snippets/widget-clock.blade.php"
+        },
+        {
+            "slug": "widget-calendar",
+            "tag": "<x-glass.widget-calendar>",
+            "title": "Calendar Widget",
+            "category": "Widgets",
+            "dark_snippet": "snippets/widget-calendar.dark.html",
+            "light_snippet": "snippets/widget-calendar.light.html",
+            "blade_snippet": "snippets/widget-calendar.blade.php"
+        },
+        {
+            "slug": "widget-stocks",
+            "tag": "<x-glass.widget-stocks>",
+            "title": "Stocks Widget",
+            "category": "Widgets",
+            "dark_snippet": "snippets/widget-stocks.dark.html",
+            "light_snippet": "snippets/widget-stocks.light.html",
+            "blade_snippet": "snippets/widget-stocks.blade.php"
+        }
+    ]
+}

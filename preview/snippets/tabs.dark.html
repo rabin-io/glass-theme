@@ -1,0 +1,67 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="tabs" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="w-full"
+    x-data="{ activeTab: 'general' }"
+>
+    <div role="tablist" class="glass-surface rounded-xl p-1 flex gap-1 mb-4">
+                    <button
+                type="button"
+                role="tab"
+                :aria-selected="activeTab === 'general'"
+                class="flex-1 px-4 py-2 text-sm font-medium rounded-lg transition-all"
+                :class="activeTab === 'general'
+                    ? 'glass-surface-strong'
+                    : 'glass-hover'"
+                :style="activeTab === 'general'
+                    ? 'color: var(--glass-text);'
+                    : 'color: var(--glass-text-muted);'"
+                @click="activeTab = 'general'"
+            >
+                General
+            </button>
+                    <button
+                type="button"
+                role="tab"
+                :aria-selected="activeTab === 'appearance'"
+                class="flex-1 px-4 py-2 text-sm font-medium rounded-lg transition-all"
+                :class="activeTab === 'appearance'
+                    ? 'glass-surface-strong'
+                    : 'glass-hover'"
+                :style="activeTab === 'appearance'
+                    ? 'color: var(--glass-text);'
+                    : 'color: var(--glass-text-muted);'"
+                @click="activeTab = 'appearance'"
+            >
+                Appearance
+            </button>
+                    <button
+                type="button"
+                role="tab"
+                :aria-selected="activeTab === 'security'"
+                class="flex-1 px-4 py-2 text-sm font-medium rounded-lg transition-all"
+                :class="activeTab === 'security'
+                    ? 'glass-surface-strong'
+                    : 'glass-hover'"
+                :style="activeTab === 'security'
+                    ? 'color: var(--glass-text);'
+                    : 'color: var(--glass-text-muted);'"
+                @click="activeTab = 'security'"
+            >
+                Security
+            </button>
+            </div>
+
+            <div role="tabpanel" x-show="activeTab === 'general'" x-cloak>
+            <p class="text-xs glass-surface-subtle rounded-xl p-3" style="color: var(--glass-text-muted);">Workspace name, default timezone, and billing contact.</p>
+        </div>
+            <div role="tabpanel" x-show="activeTab === 'appearance'" x-cloak>
+            <p class="text-xs glass-surface-subtle rounded-xl p-3" style="color: var(--glass-text-muted);">Customize blur radius, saturation, and light/dark scheme.</p>
+        </div>
+            <div role="tabpanel" x-show="activeTab === 'security'" x-cloak>
+            <p class="text-xs glass-surface-subtle rounded-xl p-3" style="color: var(--glass-text-muted);">Passkeys, SSO enforcement, and API token scopes.</p>
+        </div>
+    </div>
+    </div>
+</section>

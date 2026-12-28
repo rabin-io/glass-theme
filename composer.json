@@ -1,6 +1,6 @@
 {
     "name": "rabin-io/glass-theme",
-    "description": "Liquid Glass UI component library for Laravel Blade — 40 frosted-glass components with Alpine.js interactivity.",
+    "description": "Liquid Glass UI component library for Laravel Blade — 54 frosted-glass components with Alpine.js interactivity.",
     "license": "MIT",
     "type": "library",
     "keywords": [
@@ -42,6 +42,10 @@
                 "RabinIo\\GlassTheme\\GlassThemeServiceProvider"
             ]
         }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "preview": "php scripts/generate-preview.php"
     },
     "config": {
         "sort-packages": true,

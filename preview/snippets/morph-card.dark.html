@@ -1,0 +1,48 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="morph-card" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="relative w-full max-w-xs"
+    x-data="{
+        rotateX: 0,
+        rotateY: 0,
+        glowX: 50,
+        glowY: 50,
+        handleMove(e) {
+            const rect = this.$el.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / rect.width;
+            const y = (e.clientY - rect.top) / rect.height;
+            this.rotateX = (y - 0.5) * -15;
+            this.rotateY = (x - 0.5) * 15;
+            this.glowX = x * 100;
+            this.glowY = y * 100;
+        },
+        handleLeave() {
+            this.rotateX = 0;
+            this.rotateY = 0;
+            this.glowX = 50;
+            this.glowY = 50;
+        }
+    }"
+    @mousemove="handleMove($event)"
+    @mouseleave="handleLeave()"
+    style="perspective: 800px;"
+>
+    <div
+        class="glass-surface glass-highlight rounded-2xl overflow-hidden transition-transform duration-200 ease-out"
+        :style="`transform: rotateX(${rotateX}deg) rotateY(${rotateY}deg);`"
+    >
+        <div
+            class="absolute inset-0 pointer-events-none opacity-0 transition-opacity duration-200 rounded-2xl"
+            :style="`opacity: 0.15; background: radial-gradient(circle at ${glowX}% ${glowY}%, var(--glass-purple-text), transparent 60%);`"
+        ></div>
+        <div class="relative z-10">
+            <div class="p-5">
+        <p class="text-sm font-semibold" style="color: var(--glass-text);">Hover to Refract</p>
+        <p class="text-xs mt-1" style="color: var(--glass-text-muted);">Move pointer across the card to track the fluid glow.</p>
+    </div>
+        </div>
+    </div>
+</div>
+    </div>
+</section>

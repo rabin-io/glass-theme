@@ -1,0 +1,97 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="gauge" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="flex items-center gap-6">
+    <div
+    class="inline-flex flex-col items-center gap-2"
+    x-data="{
+        value: 0,
+        target: 78,
+        circumference: 174.35839227423,
+        init() {
+            setTimeout(() => this.value = this.target, 100);
+        },
+        get offset() {
+            return this.circumference - (this.value / 100) * this.circumference;
+        }
+    }"
+>
+    <div class="relative" style="width: 80px; height: 80px;">
+        <svg class="w-full h-full -rotate-[135deg]" viewBox="0 0 80 80">
+            <circle
+                cx="40"
+                cy="40"
+                r="37"
+                fill="none"
+                stroke="var(--glass-border-subtle)"
+                stroke-width="6"
+                stroke-dasharray="174.35839227423"
+                stroke-dashoffset="0"
+                stroke-linecap="round"
+            />
+            <circle
+                cx="40"
+                cy="40"
+                r="37"
+                class="glass-gauge-arc"
+                stroke="var(--glass-cyan-text)"
+                stroke-width="6"
+                :stroke-dasharray="circumference"
+                :stroke-dashoffset="offset"
+                style="filter: drop-shadow(0 0 6px var(--glass-cyan-glow));"
+            />
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-lg font-semibold" style="color: var(--glass-text);" x-text="Math.round(value) + '%'"></span>
+        </div>
+    </div>
+            <span class="text-sm" style="color: var(--glass-text-muted);">CPU</span>
+    </div>
+    <div
+    class="inline-flex flex-col items-center gap-2"
+    x-data="{
+        value: 0,
+        target: 92,
+        circumference: 174.35839227423,
+        init() {
+            setTimeout(() => this.value = this.target, 100);
+        },
+        get offset() {
+            return this.circumference - (this.value / 100) * this.circumference;
+        }
+    }"
+>
+    <div class="relative" style="width: 80px; height: 80px;">
+        <svg class="w-full h-full -rotate-[135deg]" viewBox="0 0 80 80">
+            <circle
+                cx="40"
+                cy="40"
+                r="37"
+                fill="none"
+                stroke="var(--glass-border-subtle)"
+                stroke-width="6"
+                stroke-dasharray="174.35839227423"
+                stroke-dashoffset="0"
+                stroke-linecap="round"
+            />
+            <circle
+                cx="40"
+                cy="40"
+                r="37"
+                class="glass-gauge-arc"
+                stroke="var(--glass-emerald-text)"
+                stroke-width="6"
+                :stroke-dasharray="circumference"
+                :stroke-dashoffset="offset"
+                style="filter: drop-shadow(0 0 6px var(--glass-emerald-glow));"
+            />
+        </svg>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <span class="text-lg font-semibold" style="color: var(--glass-text);" x-text="Math.round(value) + '%'"></span>
+        </div>
+    </div>
+            <span class="text-sm" style="color: var(--glass-text-muted);">Uptime</span>
+    </div>
+</div>
+    </div>
+</section>

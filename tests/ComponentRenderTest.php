@@ -199,3 +199,111 @@ it('renders widget-weather', function () {
     $html = $this->blade('<x-glass.widget-weather />');
     $html->assertSee('Tel Aviv');
 });
+
+it('renders accordion', function () {
+    $html = $this->blade('<x-glass.accordion :exclusive="true" :items="[[\'title\' => \'FAQ 1\', \'content\' => \'Answer 1\', \'open\' => true]]" />');
+    $html->assertSee('FAQ 1')->assertSee('Answer 1');
+});
+
+it('renders alert', function () {
+    $html = $this->blade('<x-glass.alert variant="success" title="Saved" :dismissible="true">Changes stored.</x-glass.alert>');
+    $html->assertSee('Saved')->assertSee('Changes stored.');
+});
+
+it('renders breadcrumb', function () {
+    $html = $this->blade('<x-glass.breadcrumb :items="[[\'label\' => \'Home\', \'href\' => \'/\'], [\'label\' => \'Settings\']]" />');
+    $html->assertSee('Home')->assertSee('Settings')->assertSee('aria-current="page"', false);
+});
+
+it('renders carousel', function () {
+    $html = $this->blade('<x-glass.carousel :slides="[[\'title\' => \'Slide One\', \'description\' => \'First\'], [\'title\' => \'Slide Two\']]" />');
+    $html->assertSee('Slide One')->assertSee('Slide Two');
+});
+
+it('renders chip', function () {
+    $html = $this->blade('<x-glass.chip color="cyan" :active="true" :removable="true">Laravel</x-glass.chip>');
+    $html->assertSee('Laravel');
+});
+
+it('renders color-picker', function () {
+    $html = $this->blade('<x-glass.color-picker label="Accent" value="#06b6d4" name="accent" />');
+    $html->assertSee('Accent')->assertSee('#06b6d4');
+});
+
+it('renders dropdown', function () {
+    $html = $this->blade('<x-glass.dropdown :items="[[\'label\' => \'Profile\'], [\'separator\' => true], [\'label\' => \'Logout\', \'danger\' => true]]"><x-slot:trigger>Menu</x-slot:trigger></x-glass.dropdown>');
+    $html->assertSee('Menu')->assertSee('Profile')->assertSee('Logout');
+});
+
+it('renders empty-state', function () {
+    $html = $this->blade('<x-glass.empty-state variant="inbox" title="Nothing here" description="Check back later" />');
+    $html->assertSee('Nothing here')->assertSee('Check back later');
+});
+
+it('renders file-upload', function () {
+    $html = $this->blade('<x-glass.file-upload label="Upload files" name="docs" :multiple="true" />');
+    $html->assertSee('Upload files');
+});
+
+it('renders navbar', function () {
+    $html = $this->blade('<x-glass.navbar><x-slot:brand>GlassUI</x-slot:brand><x-slot:links><a href="/">Home</a></x-slot:links></x-glass.navbar>');
+    $html->assertSee('GlassUI')->assertSee('Home');
+});
+
+it('renders pagination', function () {
+    $html = $this->blade('<x-glass.pagination :currentPage="3" :lastPage="10" />');
+    $html->assertSee('aria-current="page"', false)->assertSee('10');
+});
+
+it('renders rating', function () {
+    $html = $this->blade('<x-glass.rating :value="4" :showValue="true" name="score" />');
+    $html->assertSee('Rate 5 out of 5');
+});
+
+it('renders segmented-control', function () {
+    $html = $this->blade('<x-glass.segmented-control active="a" :options="[[\'value\' => \'a\', \'label\' => \'Alpha\'], [\'value\' => \'b\', \'label\' => \'Beta\']]" />');
+    $html->assertSee('Alpha')->assertSee('Beta')->assertSee('role="radiogroup"', false);
+});
+
+it('renders stepper', function () {
+    $html = $this->blade('<x-glass.stepper :current="1" :steps="[[\'label\' => \'Setup\'], [\'label\' => \'Review\'], [\'label\' => \'Done\']]" />');
+    $html->assertSee('Setup')->assertSee('Review')->assertSee('aria-current="step"', false);
+});
+
+it('uses theme variables instead of hardcoded text-white on primary button', function () {
+    $html = (string) $this->blade('<x-glass.button variant="primary">Save</x-glass.button>');
+    expect($html)->not->toContain('text-white');
+    expect($html)->toContain('var(--glass-text)');
+});
+
+it('generates light and dark preview snippets for every component', function () {
+    $tmpDir = sys_get_temp_dir().'/glass-theme-preview-'.uniqid();
+    $script = dirname(__DIR__).'/scripts/generate-preview.php';
+
+    exec('php '.escapeshellarg($script).' --out='.escapeshellarg($tmpDir).' 2>&1', $output, $exitCode);
+
+    expect($exitCode)->toBe(0, implode("\n", $output));
+    expect(is_file($tmpDir.'/index.html'))->toBeTrue();
+    expect(is_file($tmpDir.'/manifest.json'))->toBeTrue();
+
+    $manifest = json_decode(file_get_contents($tmpDir.'/manifest.json'), true);
+    $componentFiles = glob(dirname(__DIR__).'/resources/views/components/glass/*.blade.php');
+
+    expect($manifest['count'])->toBe(count($componentFiles));
+
+    foreach ($manifest['components'] as $component) {
+        expect(is_file($tmpDir.'/'.$component['dark_snippet']))->toBeTrue();
+        expect(is_file($tmpDir.'/'.$component['light_snippet']))->toBeTrue();
+        expect(file_get_contents($tmpDir.'/'.$component['dark_snippet']))->toContain('glass-theme-dark');
+        expect(file_get_contents($tmpDir.'/'.$component['light_snippet']))->toContain('glass-theme-light');
+    }
+
+    // Cleanup temp output
+    foreach (glob($tmpDir.'/snippets/*') ?: [] as $f) {
+        unlink($f);
+    }
+    @rmdir($tmpDir.'/snippets');
+    @unlink($tmpDir.'/index.html');
+    @unlink($tmpDir.'/manifest.json');
+    @rmdir($tmpDir);
+});

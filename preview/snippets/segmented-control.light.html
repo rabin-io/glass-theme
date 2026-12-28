@@ -1,0 +1,45 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="segmented-control" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="inline-flex items-center glass-surface rounded-full p-1 gap-0.5"
+    role="radiogroup"
+    x-data="{ selected: 'recent' }"
+>
+    
+            <button
+            type="button"
+            role="radio"
+            :aria-checked="selected === 'all'"
+            @click="selected = 'all'; $dispatch('glass-segment-change', { value: 'all' })"
+            class="px-4 py-1.5 text-sm rounded-full font-medium transition-all duration-200"
+            :class="selected === 'all' ? 'glass-surface-strong' : 'glass-hover'"
+            :style="selected === 'all' ? 'color: var(--glass-text);' : 'color: var(--glass-text-muted);'"
+        >
+            All
+        </button>
+            <button
+            type="button"
+            role="radio"
+            :aria-checked="selected === 'recent'"
+            @click="selected = 'recent'; $dispatch('glass-segment-change', { value: 'recent' })"
+            class="px-4 py-1.5 text-sm rounded-full font-medium transition-all duration-200"
+            :class="selected === 'recent' ? 'glass-surface-strong' : 'glass-hover'"
+            :style="selected === 'recent' ? 'color: var(--glass-text);' : 'color: var(--glass-text-muted);'"
+        >
+            Recent
+        </button>
+            <button
+            type="button"
+            role="radio"
+            :aria-checked="selected === 'favorites'"
+            @click="selected = 'favorites'; $dispatch('glass-segment-change', { value: 'favorites' })"
+            class="px-4 py-1.5 text-sm rounded-full font-medium transition-all duration-200"
+            :class="selected === 'favorites' ? 'glass-surface-strong' : 'glass-hover'"
+            :style="selected === 'favorites' ? 'color: var(--glass-text);' : 'color: var(--glass-text-muted);'"
+        >
+            Favorites
+        </button>
+    </div>
+    </div>
+</section>

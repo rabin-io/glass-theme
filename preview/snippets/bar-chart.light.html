@@ -1,0 +1,123 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="bar-chart" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="glass-surface rounded-2xl glass-highlight p-6"
+    >
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-base font-semibold" style="color: var(--glass-text);">Weekly Throughput</h2>
+                            <p class="mt-0.5 text-sm" style="color: var(--glass-text-faint);">Requests (k)</p>
+                    </div>
+            </div>
+
+    <div
+        class="flex items-end gap-2 h-48"
+        x-data="{
+            values: JSON.parse('[42,68,54,86,73]'),
+            labels: JSON.parse('[\u0022Mon\u0022,\u0022Tue\u0022,\u0022Wed\u0022,\u0022Thu\u0022,\u0022Fri\u0022]'),
+            max: 86,
+            formatValue(v) {
+                return '$' + (v * 520).toLocaleString();
+            }
+        }"
+    >
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                <div
+                    class="w-full relative group/bar"
+                    style="height: 48.837209302326%;"
+                >
+                    <div
+                        class="glass-bar w-full h-full transition-all duration-300 group-hover/bar:opacity-90"
+                        style="background: linear-gradient(to top,
+                            rgba(6, 182, 212, 0.4953488372093),
+                            rgba(59, 130, 246, 0.34651162790698));"
+                    ></div>
+                    <div
+                        class="absolute -top-7 left-1/2 -translate-x-1/2 glass-surface-strong rounded-md px-2 py-0.5 text-xs opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap"
+                        style="color: var(--glass-text);"
+                        x-text="formatValue(values[0])"
+                    ></div>
+                </div>
+                <span class="text-[10px]" style="color: var(--glass-text-faint);">Mon</span>
+            </div>
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                <div
+                    class="w-full relative group/bar"
+                    style="height: 79.06976744186%;"
+                >
+                    <div
+                        class="glass-bar w-full h-full transition-all duration-300 group-hover/bar:opacity-90"
+                        style="background: linear-gradient(to top,
+                            rgba(6, 182, 212, 0.61627906976744),
+                            rgba(59, 130, 246, 0.43720930232558));"
+                    ></div>
+                    <div
+                        class="absolute -top-7 left-1/2 -translate-x-1/2 glass-surface-strong rounded-md px-2 py-0.5 text-xs opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap"
+                        style="color: var(--glass-text);"
+                        x-text="formatValue(values[1])"
+                    ></div>
+                </div>
+                <span class="text-[10px]" style="color: var(--glass-text-faint);">Tue</span>
+            </div>
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                <div
+                    class="w-full relative group/bar"
+                    style="height: 62.790697674419%;"
+                >
+                    <div
+                        class="glass-bar w-full h-full transition-all duration-300 group-hover/bar:opacity-90"
+                        style="background: linear-gradient(to top,
+                            rgba(6, 182, 212, 0.55116279069767),
+                            rgba(59, 130, 246, 0.38837209302326));"
+                    ></div>
+                    <div
+                        class="absolute -top-7 left-1/2 -translate-x-1/2 glass-surface-strong rounded-md px-2 py-0.5 text-xs opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap"
+                        style="color: var(--glass-text);"
+                        x-text="formatValue(values[2])"
+                    ></div>
+                </div>
+                <span class="text-[10px]" style="color: var(--glass-text-faint);">Wed</span>
+            </div>
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                <div
+                    class="w-full relative group/bar"
+                    style="height: 100%;"
+                >
+                    <div
+                        class="glass-bar w-full h-full transition-all duration-300 group-hover/bar:opacity-90"
+                        style="background: linear-gradient(to top,
+                            rgba(6, 182, 212, 0.7),
+                            rgba(59, 130, 246, 0.5));"
+                    ></div>
+                    <div
+                        class="absolute -top-7 left-1/2 -translate-x-1/2 glass-surface-strong rounded-md px-2 py-0.5 text-xs opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap"
+                        style="color: var(--glass-text);"
+                        x-text="formatValue(values[3])"
+                    ></div>
+                </div>
+                <span class="text-[10px]" style="color: var(--glass-text-faint);">Thu</span>
+            </div>
+                    <div class="flex-1 flex flex-col items-center gap-2">
+                <div
+                    class="w-full relative group/bar"
+                    style="height: 84.883720930233%;"
+                >
+                    <div
+                        class="glass-bar w-full h-full transition-all duration-300 group-hover/bar:opacity-90"
+                        style="background: linear-gradient(to top,
+                            rgba(6, 182, 212, 0.63953488372093),
+                            rgba(59, 130, 246, 0.4546511627907));"
+                    ></div>
+                    <div
+                        class="absolute -top-7 left-1/2 -translate-x-1/2 glass-surface-strong rounded-md px-2 py-0.5 text-xs opacity-0 group-hover/bar:opacity-100 transition-opacity whitespace-nowrap"
+                        style="color: var(--glass-text);"
+                        x-text="formatValue(values[4])"
+                    ></div>
+                </div>
+                <span class="text-[10px]" style="color: var(--glass-text-faint);">Fri</span>
+            </div>
+            </div>
+</div>
+    </div>
+</section>

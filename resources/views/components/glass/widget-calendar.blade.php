@@ -36,7 +36,8 @@
                 $hasEvent = in_array($d, $eventDays);
             @endphp
             <button
-                class="relative text-xs py-1.5 rounded-lg transition-colors {{ $isToday ? '' : 'hover:bg-white/[0.06]' }}"
+                type="button"
+                class="relative text-xs py-1.5 rounded-lg transition-colors {{ $isToday ? '' : 'glass-hover' }}"
                 style="{{ $isToday ? 'background: var(--glass-cyan-bg); color: var(--glass-cyan-text); box-shadow: 0 0 8px var(--glass-cyan-glow);' : 'color: var(--glass-text-muted);' }}"
             >
                 {{ $d }}

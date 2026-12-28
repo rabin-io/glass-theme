@@ -1,0 +1,56 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="switch" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="space-y-3">
+    <div class="flex items-center gap-3"
+     x-data="{ on: true }"
+>
+    <button
+        type="button"
+        role="switch"
+        :aria-checked="on"
+        class="glass-switch-track flex-shrink-0"
+        :style="on
+            ? 'background: var(--glass-cyan-bg); border-color: var(--glass-cyan-text);'
+            : ''"
+        @click="on = !on"
+    >
+        <span
+            class="glass-switch-thumb"
+            :style="on
+                ? 'transform: translateX(20px); background: var(--glass-cyan-text); box-shadow: 0 0 12px var(--glass-cyan-glow);'
+                : ''"
+        ></span>
+    </button>
+            <div>
+                            <span class="text-sm font-medium" style="color: var(--glass-text);">Specular highlights</span>
+                                        <p class="text-xs mt-0.5" style="color: var(--glass-text-faint);">Adds subtle top-rim light refraction</p>
+                    </div>
+    </div>
+    <div class="flex items-center gap-3"
+     x-data="{ on: false }"
+>
+    <button
+        type="button"
+        role="switch"
+        :aria-checked="on"
+        class="glass-switch-track flex-shrink-0"
+        :style="on
+            ? 'background: var(--glass-emerald-bg); border-color: var(--glass-emerald-text);'
+            : ''"
+        @click="on = !on"
+    >
+        <span
+            class="glass-switch-thumb"
+            :style="on
+                ? 'transform: translateX(20px); background: var(--glass-emerald-text); box-shadow: 0 0 12px var(--glass-emerald-glow);'
+                : ''"
+        ></span>
+    </button>
+            <div>
+                            <span class="text-sm font-medium" style="color: var(--glass-text);">Compact density</span>
+                                </div>
+    </div>
+</div>
+    </div>
+</section>

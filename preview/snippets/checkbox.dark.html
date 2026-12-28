@@ -1,0 +1,41 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="checkbox" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="space-y-2.5">
+    <label class="flex items-center gap-3 cursor-pointer group"
+       x-data="{ checked: true }"
+>
+        <button
+        type="button"
+        role="checkbox"
+        :aria-checked="checked"
+        class="size-5 rounded-md flex items-center justify-center transition-all flex-shrink-0"
+        :style="checked
+            ? 'background: var(--glass-cyan-bg); border: 1.5px solid var(--glass-cyan-text); box-shadow: 0 0 8px var(--glass-cyan-glow);'
+            : 'background: var(--glass-bg); border: 1.5px solid var(--glass-border);'"
+        @click="checked = !checked"
+    >
+        <svg x-show="checked" x-transition.scale class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" :style="'color: var(--glass-cyan-text);'"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+    </button>
+    <span class="text-sm" style="color: var(--glass-text);">Enable telemetry</span>
+</label>
+    <label class="flex items-center gap-3 cursor-pointer group"
+       x-data="{ checked: false }"
+>
+        <button
+        type="button"
+        role="checkbox"
+        :aria-checked="checked"
+        class="size-5 rounded-md flex items-center justify-center transition-all flex-shrink-0"
+        :style="checked
+            ? 'background: var(--glass-purple-bg); border: 1.5px solid var(--glass-purple-text); box-shadow: 0 0 8px var(--glass-purple-glow);'
+            : 'background: var(--glass-bg); border: 1.5px solid var(--glass-border);'"
+        @click="checked = !checked"
+    >
+        <svg x-show="checked" x-transition.scale class="size-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" :style="'color: var(--glass-purple-text);'"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+    </button>
+    <span class="text-sm" style="color: var(--glass-text);">Auto-update previews</span>
+</label>
+</div>
+    </div>
+</section>

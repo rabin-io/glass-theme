@@ -1,0 +1,73 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="slider" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="w-full max-w-xs space-y-3">
+    <div
+    
+    x-data="{
+        value: 68,
+        min: 0,
+        max: 100,
+        get percent() { return ((this.value - this.min) / (this.max - this.min)) * 100; }
+    }"
+>
+            <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium" style="color: var(--glass-text-muted);">Glass Blur</span>
+                        <span x-show="true" class="text-sm font-medium" style="color: var(--glass-text);" x-text="value"></span>
+        </div>
+        <div class="relative py-2">
+        <div class="glass-slider-track">
+            <div
+                class="absolute inset-y-0 left-0 rounded-full"
+                :style="`width: ${percent}%; background: var(--glass-cyan-text); box-shadow: 0 0 8px var(--glass-cyan-glow);`"
+            ></div>
+        </div>
+        <input
+            type="range"
+            :min="min"
+            :max="max"
+            x-model="value"
+            class="absolute inset-0 w-full opacity-0 cursor-pointer"
+        />
+        <div
+            class="glass-slider-thumb absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none"
+            :style="`left: ${percent}%; border-color: var(--glass-cyan-text); box-shadow: 0 0 12px var(--glass-cyan-glow);`"
+        ></div>
+    </div>
+</div>
+    <div
+    
+    x-data="{
+        value: 42,
+        min: 0,
+        max: 100,
+        get percent() { return ((this.value - this.min) / (this.max - this.min)) * 100; }
+    }"
+>
+            <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium" style="color: var(--glass-text-muted);">Tint Intensity</span>
+                        <span x-show="true" class="text-sm font-medium" style="color: var(--glass-text);" x-text="value"></span>
+        </div>
+        <div class="relative py-2">
+        <div class="glass-slider-track">
+            <div
+                class="absolute inset-y-0 left-0 rounded-full"
+                :style="`width: ${percent}%; background: var(--glass-purple-text); box-shadow: 0 0 8px var(--glass-purple-glow);`"
+            ></div>
+        </div>
+        <input
+            type="range"
+            :min="min"
+            :max="max"
+            x-model="value"
+            class="absolute inset-0 w-full opacity-0 cursor-pointer"
+        />
+        <div
+            class="glass-slider-thumb absolute top-1/2 -translate-y-1/2 -translate-x-1/2 pointer-events-none"
+            :style="`left: ${percent}%; border-color: var(--glass-purple-text); box-shadow: 0 0 12px var(--glass-purple-glow);`"
+        ></div>
+    </div>
+</div>
+</div>
+    </div>
+</section>

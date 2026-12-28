@@ -1,0 +1,33 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="popover" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="relative inline-block" x-data="{ open: false }" @click.outside="open = false">
+    <div @click="open = !open" class="cursor-pointer">
+        <button
+    type="button"
+            class="glass-button inline-flex items-center justify-center gap-2 font-medium rounded-xl transition-all glass-surface glass-highlight px-4 py-2 text-sm"
+    style="color: var(--glass-text);"
+>
+        Toggle Popover
+</button>
+    </div>
+
+    <div
+        x-show="open"
+        x-cloak
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="opacity-0 scale-95"
+        x-transition:enter-end="opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 scale-100"
+        x-transition:leave-end="opacity-0 scale-95"
+        class="absolute z-50 top-full mt-2 left-1/2 -translate-x-1/2 glass-surface-strong glass-highlight rounded-xl p-4 min-w-[200px]"
+    >
+        <div class="space-y-1 w-48">
+        <p class="text-xs font-semibold" style="color: var(--glass-text);">Surface Optics</p>
+        <p class="text-xs" style="color: var(--glass-text-muted);">Blur 20px · Saturation 180%</p>
+    </div>
+    </div>
+</div>
+    </div>
+</section>

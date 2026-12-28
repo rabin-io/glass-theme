@@ -1,0 +1,50 @@
+<section class="glass-preview-stage glass-theme-light glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="select" data-theme="light" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Light</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="w-full max-w-xs" x-data="{ open: false, selected: &#039;us-east&#039;, selectedLabel: 'US East (Virginia)' }" @click.outside="open = false">
+            <label class="block text-sm font-medium mb-2" style="color: var(--glass-text-muted);">Region</label>
+    
+    
+    <button
+        type="button"
+        class="glass-input w-full rounded-xl px-4 py-2.5 text-sm text-left flex items-center justify-between"
+        style="color: var(--glass-text);"
+        @click="open = !open"
+    >
+        <span x-text="selectedLabel || 'Select an option'" :style="!selectedLabel ? 'color: var(--glass-text-faint);' : ''"></span>
+        <svg class="size-4 transition-transform" :class="open ? 'rotate-180' : ''" style="color: var(--glass-text-muted);" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+    </button>
+
+    <div
+        x-show="open"
+        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter-start="opacity-0 -translate-y-1"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-1"
+        x-cloak
+        class="glass-surface-strong rounded-xl mt-1 py-1 z-50 relative max-h-60 overflow-y-auto glass-scrollbar"
+    >
+                                    <button
+                    type="button"
+                    class="w-full px-4 py-2 text-sm text-left glass-hover transition-colors"
+                    style="color: var(--glass-text);"
+                    @click="selected = 'us-east'; selectedLabel = 'US East (Virginia)'; open = false"
+                >US East (Virginia)</button>
+                            <button
+                    type="button"
+                    class="w-full px-4 py-2 text-sm text-left glass-hover transition-colors"
+                    style="color: var(--glass-text);"
+                    @click="selected = 'eu-west'; selectedLabel = 'EU West (Frankfurt)'; open = false"
+                >EU West (Frankfurt)</button>
+                            <button
+                    type="button"
+                    class="w-full px-4 py-2 text-sm text-left glass-hover transition-colors"
+                    style="color: var(--glass-text);"
+                    @click="selected = 'ap-south'; selectedLabel = 'AP South (Tokyo)'; open = false"
+                >AP South (Tokyo)</button>
+                        </div>
+</div>
+    </div>
+</section>

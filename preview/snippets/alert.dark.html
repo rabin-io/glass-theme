@@ -1,0 +1,61 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="alert" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="w-full space-y-2.5">
+    <div
+    role="status"
+     x-data="{ open: true }" x-show="open" x-transition.opacity     class="glass-surface glass-highlight relative flex items-start gap-3 rounded-2xl p-4 overflow-hidden"
+    style="border-color: var(--glass-blue-bg); background: linear-gradient(135deg, var(--glass-blue-bg), transparent 70%), var(--glass-surface-bg);"
+>
+    <div class="flex-shrink-0 mt-0.5 rounded-lg p-1.5" style="background: var(--glass-blue-bg); color: var(--glass-blue-text);">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" /></svg>
+            </div>
+
+    <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold mb-0.5" style="color: var(--glass-text);">System Update</p>
+                <div class="text-sm leading-relaxed" style="color: var(--glass-text-muted);">Liquid Glass v2 design tokens are now active across all views.</div>
+    </div>
+
+            <button
+            type="button"
+            aria-label="Dismiss alert"
+            @click="open = false"
+            class="flex-shrink-0 p-1 rounded-lg glass-hover"
+            style="color: var(--glass-text-faint);"
+        >
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+        </button>
+    </div>
+    <div
+    role="status"
+        class="glass-surface glass-highlight relative flex items-start gap-3 rounded-2xl p-4 overflow-hidden"
+    style="border-color: var(--glass-emerald-bg); background: linear-gradient(135deg, var(--glass-emerald-bg), transparent 70%), var(--glass-surface-bg);"
+>
+    <div class="flex-shrink-0 mt-0.5 rounded-lg p-1.5" style="background: var(--glass-emerald-bg); color: var(--glass-emerald-text);">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+            </div>
+
+    <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold mb-0.5" style="color: var(--glass-text);">Deployment Healthy</p>
+                <div class="text-sm leading-relaxed" style="color: var(--glass-text-muted);">All 12 replicas passed readiness probes.</div>
+    </div>
+
+    </div>
+    <div
+    role="alert"
+        class="glass-surface glass-highlight relative flex items-start gap-3 rounded-2xl p-4 overflow-hidden"
+    style="border-color: var(--glass-amber-bg); background: linear-gradient(135deg, var(--glass-amber-bg), transparent 70%), var(--glass-surface-bg);"
+>
+    <div class="flex-shrink-0 mt-0.5 rounded-lg p-1.5" style="background: var(--glass-amber-bg); color: var(--glass-amber-text);">
+                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" /></svg>
+            </div>
+
+    <div class="flex-1 min-w-0">
+                    <p class="text-sm font-semibold mb-0.5" style="color: var(--glass-text);">Quota Approaching</p>
+                <div class="text-sm leading-relaxed" style="color: var(--glass-text-muted);">Storage usage reached 84% of allocated capacity.</div>
+    </div>
+
+    </div>
+</div>
+    </div>
+</section>

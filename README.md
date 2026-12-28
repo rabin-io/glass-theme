@@ -1,6 +1,6 @@
 # Glass Theme
 
-Liquid Glass UI component library for Laravel Blade — 40 frosted-glass components with Alpine.js interactivity.
+Liquid Glass UI component library for Laravel Blade — 54 frosted-glass components with light & dark themes and Alpine.js interactivity.
 
 ## Requirements
 
@@ -21,7 +21,7 @@ The `glass:install` command adds the required `@source` and `@import` directives
 
 ## Usage
 
-All components use the `glass` prefix:
+All components use the `glass` prefix and automatically adapt to `.glass-theme-dark` (default) and `.glass-theme-light`:
 
 ```blade
 <x-glass.card>
@@ -47,30 +47,45 @@ All components use the `glass` prefix:
 </x-glass.dialog>
 ```
 
-## Available Components
+## Available Components (54)
 
-| Component | Component |
-|-----------|-----------|
-| `<x-glass.activity-item>` | `<x-glass.alert-dialog>` |
-| `<x-glass.avatar>` | `<x-glass.badge>` |
-| `<x-glass.bar-chart>` | `<x-glass.button>` |
-| `<x-glass.card>` | `<x-glass.checkbox>` |
-| `<x-glass.command>` | `<x-glass.dialog>` |
-| `<x-glass.dock>` | `<x-glass.gauge>` |
-| `<x-glass.input>` | `<x-glass.morph-card>` |
-| `<x-glass.notification>` | `<x-glass.popover>` |
-| `<x-glass.progress>` | `<x-glass.quick-action>` |
-| `<x-glass.radio>` | `<x-glass.ripple>` |
-| `<x-glass.scroll-area>` | `<x-glass.select>` |
-| `<x-glass.separator>` | `<x-glass.sheet>` |
-| `<x-glass.skeleton>` | `<x-glass.slider>` |
-| `<x-glass.sparkline>` | `<x-glass.stat-card>` |
-| `<x-glass.status-badge>` | `<x-glass.switch>` |
-| `<x-glass.table>` | `<x-glass.tabs>` |
-| `<x-glass.textarea>` | `<x-glass.timeline>` |
-| `<x-glass.tooltip>` | `<x-glass.trend-badge>` |
-| `<x-glass.widget-calendar>` | `<x-glass.widget-clock>` |
-| `<x-glass.widget-stocks>` | `<x-glass.widget-weather>` |
+| Component | Component | Component |
+|-----------|-----------|-----------|
+| `<x-glass.accordion>` | `<x-glass.activity-item>` | `<x-glass.alert>` |
+| `<x-glass.alert-dialog>` | `<x-glass.avatar>` | `<x-glass.badge>` |
+| `<x-glass.bar-chart>` | `<x-glass.breadcrumb>` | `<x-glass.button>` |
+| `<x-glass.card>` | `<x-glass.carousel>` | `<x-glass.checkbox>` |
+| `<x-glass.chip>` | `<x-glass.color-picker>` | `<x-glass.command>` |
+| `<x-glass.dialog>` | `<x-glass.dock>` | `<x-glass.dropdown>` |
+| `<x-glass.empty-state>` | `<x-glass.file-upload>` | `<x-glass.gauge>` |
+| `<x-glass.input>` | `<x-glass.morph-card>` | `<x-glass.navbar>` |
+| `<x-glass.notification>` | `<x-glass.pagination>` | `<x-glass.popover>` |
+| `<x-glass.progress>` | `<x-glass.quick-action>` | `<x-glass.radio>` |
+| `<x-glass.rating>` | `<x-glass.ripple>` | `<x-glass.scroll-area>` |
+| `<x-glass.segmented-control>` | `<x-glass.select>` | `<x-glass.separator>` |
+| `<x-glass.sheet>` | `<x-glass.skeleton>` | `<x-glass.slider>` |
+| `<x-glass.sparkline>` | `<x-glass.stat-card>` | `<x-glass.status-badge>` |
+| `<x-glass.stepper>` | `<x-glass.switch>` | `<x-glass.table>` |
+| `<x-glass.tabs>` | `<x-glass.textarea>` | `<x-glass.timeline>` |
+| `<x-glass.tooltip>` | `<x-glass.trend-badge>` | `<x-glass.widget-calendar>` |
+| `<x-glass.widget-clock>` | `<x-glass.widget-stocks>` | `<x-glass.widget-weather>` |
+
+## Component Preview & Snippets Generator
+
+Generate embeddable light & dark HTML snippets for every component along with a self-contained interactive preview page:
+
+```bash
+composer preview
+# or with a custom output directory:
+php scripts/generate-preview.php --out=preview
+```
+
+This generates:
+
+- `preview/index.html` — interactive preview page showing all 54 components in side-by-side **Light + Dark** mode with live blur/saturation controls, category filters, and copyable Blade code
+- `preview/snippets/{component}.dark.html` & `{component}.light.html` — standalone rendered HTML snippets ready to include in any preview or documentation page
+- `preview/snippets/{component}.blade.php` — copy-ready Blade usage snippet per component
+- `preview/manifest.json` — machine-readable catalog indexing every component and snippet path
 
 ## Customization
 
@@ -80,9 +95,10 @@ The theme is driven by CSS custom properties in `glass.css`. Override them in yo
 
 ```css
 :root {
-    --glass-page-bg: #1a1a2e;
+    --glass-page-bg: #0a0a0f;
     --glass-blur: 20px;
-    --glass-border-color: rgba(255, 255, 255, 0.15);
+    --glass-saturation: 1.8;
+    --glass-border: rgba(255, 255, 255, 0.16);
 }
 ```
 

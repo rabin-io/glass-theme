@@ -60,7 +60,7 @@
                 <p class="text-sm font-medium" style="color: var(--glass-text);">{{ $title }}</p>
                 <p class="text-xs mt-0.5" style="color: var(--glass-text-muted);">{{ $message }}</p>
             </div>
-            <button @click="show = false" class="p-1 rounded-lg hover:bg-white/[0.06] flex-shrink-0" style="color: var(--glass-text-faint);">
+            <button type="button" aria-label="Dismiss notification" @click="show = false" class="p-1 rounded-lg glass-hover flex-shrink-0" style="color: var(--glass-text-faint);">
                 <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
             </button>
         </div>

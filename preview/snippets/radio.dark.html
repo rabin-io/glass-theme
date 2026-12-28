@@ -1,0 +1,59 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="radio" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div class="space-y-2.5">
+    <label
+    class="flex items-center gap-3 cursor-pointer group"
+    x-data
+    @click="$dispatch('radio-change-plan-dark', 'personal')"
+>
+    <span
+        class="size-5 rounded-full flex items-center justify-center transition-all flex-shrink-0"
+        x-data="{ selected: true }"
+        x-on:radio-change-plan-dark.window="selected = ($event.detail === 'personal')"
+        :style="selected
+            ? 'background: var(--glass-cyan-bg); border: 1.5px solid var(--glass-cyan-text); box-shadow: 0 0 8px var(--glass-cyan-glow);'
+            : 'background: var(--glass-bg); border: 1.5px solid var(--glass-border);'"
+    >
+        <input
+            type="radio"
+            name="plan-dark"
+            value="personal"
+             checked             class="sr-only"
+        />
+        <span
+            class="size-2.5 rounded-full transition-transform"
+            :style="selected ? 'background: var(--glass-cyan-text); box-shadow: 0 0 6px var(--glass-cyan-glow); transform: scale(1);' : 'transform: scale(0);'"
+        ></span>
+    </span>
+    <span class="text-sm" style="color: var(--glass-text);">Personal Workspace</span>
+</label>
+    <label
+    class="flex items-center gap-3 cursor-pointer group"
+    x-data
+    @click="$dispatch('radio-change-plan-dark', 'team')"
+>
+    <span
+        class="size-5 rounded-full flex items-center justify-center transition-all flex-shrink-0"
+        x-data="{ selected: false }"
+        x-on:radio-change-plan-dark.window="selected = ($event.detail === 'team')"
+        :style="selected
+            ? 'background: var(--glass-cyan-bg); border: 1.5px solid var(--glass-cyan-text); box-shadow: 0 0 8px var(--glass-cyan-glow);'
+            : 'background: var(--glass-bg); border: 1.5px solid var(--glass-border);'"
+    >
+        <input
+            type="radio"
+            name="plan-dark"
+            value="team"
+                        class="sr-only"
+        />
+        <span
+            class="size-2.5 rounded-full transition-transform"
+            :style="selected ? 'background: var(--glass-cyan-text); box-shadow: 0 0 6px var(--glass-cyan-glow); transform: scale(1);' : 'transform: scale(0);'"
+        ></span>
+    </span>
+    <span class="text-sm" style="color: var(--glass-text);">Team Cluster</span>
+</label>
+</div>
+    </div>
+</section>

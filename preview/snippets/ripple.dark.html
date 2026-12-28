@@ -1,0 +1,31 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="ripple" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="relative overflow-hidden glass-surface glass-highlight rounded-2xl px-6 py-4 cursor-pointer select-none"
+    x-data="{
+        ripples: [],
+        addRipple(e) {
+            const rect = this.$el.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            this.ripples.push({
+                x: e.clientX - rect.left - size / 2,
+                y: e.clientY - rect.top - size / 2,
+                size,
+                id: Date.now()
+            });
+            setTimeout(() => this.ripples.shift(), 600);
+        }
+    }"
+    @click="addRipple($event)"
+>
+    <p class="text-sm font-medium" style="color: var(--glass-text);">Click anywhere for liquid ripple</p>
+    <template x-for="ripple in ripples" :key="ripple.id">
+        <span
+            class="glass-ripple-circle absolute"
+            :style="`left: ${ripple.x}px; top: ${ripple.y}px; width: ${ripple.size}px; height: ${ripple.size}px; background: var(--glass-cyan-glow);`"
+        ></span>
+    </template>
+</div>
+    </div>
+</section>

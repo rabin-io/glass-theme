@@ -1,0 +1,41 @@
+<section class="glass-preview-stage glass-theme-dark glass-gradient-mesh relative rounded-2xl p-6 min-h-[168px] flex flex-col justify-between overflow-visible border" data-component="dock" data-theme="dark" style="border-color: var(--glass-border);">
+    <span class="self-end text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full glass-surface-subtle mb-3 select-none" style="color: var(--glass-text-faint);">Dark</span>
+    <div class="flex-1 flex items-center justify-center w-full">
+        <div
+    class="inline-flex"
+    x-data="{
+        mouseX: 0,
+        mouseY: 0,
+        handleMouseMove(e) {
+            const rect = this.$el.getBoundingClientRect();
+            this.mouseX = e.clientX - rect.left;
+            this.mouseY = e.clientY - rect.top;
+        },
+        getScale(el) {
+            const rect = el.getBoundingClientRect();
+            const parentRect = this.$el.getBoundingClientRect();
+            const center = rect.left - parentRect.left + rect.width / 2;
+            const mouse = this.mouseX;
+            const dist = Math.abs(center - mouse);
+            const maxDist = 120;
+            const scale = Math.max(1, 1.5 - (dist / maxDist) * 0.5);
+            return `transform: scale(${scale});`;
+        }
+    }"
+    @mousemove="handleMouseMove($event)"
+    @mouseleave="mouseX = -1000; mouseY = -1000"
+>
+    <div
+        class="glass-surface rounded-2xl p-2 inline-flex items-end gap-1"
+        style="backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);"
+        :class="''"
+    >
+        <button type="button" class="glass-dock-item size-10 rounded-xl flex items-center justify-center text-xs font-semibold" style="background: var(--glass-cyan-bg); color: var(--glass-cyan-text);">H</button>
+            <button type="button" class="glass-dock-item size-10 rounded-xl flex items-center justify-center text-xs font-semibold" style="background: var(--glass-purple-bg); color: var(--glass-purple-text);">S</button>
+            <button type="button" class="glass-dock-item size-10 rounded-xl flex items-center justify-center text-xs font-semibold" style="background: var(--glass-blue-bg); color: var(--glass-blue-text);">M</button>
+            <button type="button" class="glass-dock-item size-10 rounded-xl flex items-center justify-center text-xs font-semibold" style="background: var(--glass-emerald-bg); color: var(--glass-emerald-text);">N</button>
+            <button type="button" class="glass-dock-item size-10 rounded-xl flex items-center justify-center text-xs font-semibold" style="background: var(--glass-amber-bg); color: var(--glass-amber-text);">P</button>
+    </div>
+</div>
+    </div>
+</section>
